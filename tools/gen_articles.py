@@ -121,7 +121,8 @@ def strip_unpublished_links(body_html: str, live_slugs: set[str]) -> str:
             service_slugs = {f.stem for f in (ROOT / "content" / "services").glob("*.md")}
             static = {"index", "blog", "services", "cases", "about", "faq", "contacts",
                       "404", "article", "ai-in-bim", "revit-automation", "dynamo-scripts",
-                      "bim-coordination"} | service_slugs
+                      "bim-coordination", "kollizii-demo", "slovar", "test",
+                      "ii-bim-proektirovanie"} | service_slugs
             if slug not in static:
                 return text
         return m.group(0)
