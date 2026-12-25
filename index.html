@@ -60,6 +60,8 @@
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@type": "WebSite", "@id": "https://bim-pulse.ru/#website", "name": "BIM Pulse Ufa", "url": "https://bim-pulse.ru/", "publisher": {"@id": "https://bim-pulse.ru/#org"}, "inLanguage": "ru-RU"}
   </script>
+  <link rel="stylesheet" href="bim-scene.css">
+  <script src="bim-scene.js" defer></script>
 </head>
 
 <body>
@@ -113,17 +115,13 @@
       </div>
 
       <div class="hero-panel reveal">
-        <div class="terminal-card">
-          <div class="terminal-top">
-            <span></span><span></span><span></span>
+        <div class="scene scene-mini" data-bim-scene="mini">
+          <canvas role="img" aria-label="Анимация: чертёж превращается в дом, загораются и гаснут пересечения инженерных сетей"></canvas>
+          <div class="scene-label">
+            <span class="scene-num" data-scene-num></span>
+            <span class="scene-unit" data-scene-unit></span>
           </div>
-
-          <div class="terminal-grid">
-            <div><small>REVIT</small><b>Dynamo</b></div>
-            <div><small>CLASH</small><b>Check</b></div>
-            <div><small>DATA</small><b>Clean</b></div>
-            <div><small>AI</small><b>LLM</b></div>
-          </div>
+          <a class="scene-more" href="kollizii-demo.html"><span data-scene-name></span><b>Смотреть на весь экран</b></a>
         </div>
       </div>
     </section>

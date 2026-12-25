@@ -1,0 +1,52 @@
+/* Сцена «чертёж → дом → коллизии»: полноэкранная на kollizii-demo.html, малая на главной. */
+.scene { position: relative; overflow: hidden; background: radial-gradient(60% 70% at 68% 55%, rgba(48,92,150,0.26), transparent 70%), #05070a; }
+.scene canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+.scene canvas:active { cursor: grabbing; }
+.scene-num { display: block; min-height: 1em; font-weight: 800; line-height: 1; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; color: #ff8468; }
+
+.scene-num.is-word { color: var(--text); }
+.scene-full { height: calc(100svh - 88px); min-height: 600px; max-height: 1000px; border-bottom: 1px solid var(--line); }
+.scene-full canvas { position: absolute; inset: 0; }
+.scene-copy { position: absolute; left: max(24px, calc(50% - 580px)); top: 50%; transform: translateY(-54%); width: min(440px, 38vw); pointer-events: none; }
+.scene-copy a { pointer-events: auto; }
+.scene-copy h1 { margin: 0 0 28px; font-size: clamp(30px, 3.1vw, 46px); line-height: 1.08; letter-spacing: -0.035em; text-wrap: balance; }
+.scene-copy .scene-num { min-height: clamp(72px, 9vw, 130px); font-size: clamp(72px, 9vw, 130px); }
+.scene-copy .scene-num.is-word { font-size: clamp(44px, 5vw, 72px); display: flex; align-items: flex-end; }
+.scene-unit { display: block; min-height: 26px; margin: 4px 0 18px; font-size: 18px; color: var(--soft); }
+.scene-name { min-height: 26px; margin: 0 0 6px; font-size: 20px; font-weight: 700; }
+.scene-note { margin: 0 0 24px; min-height: 78px; font-size: 17px; line-height: 1.5; color: var(--soft); }
+.scene-bar { position: absolute; left: max(24px, calc(50% - 580px)); right: max(24px, calc(50% - 580px)); bottom: 20px; display: flex; gap: 20px; align-items: center; }
+.scene-nav { position: relative; flex: 1; display: grid; grid-template-columns: 3.4fr 3.8fr 3.6fr 4.6fr 4.6fr 4fr; --p: 0; }
+.scene-nav::before, .scene-nav::after { content: ''; position: absolute; left: 0; top: 0; height: 2px; width: 100%; background: var(--line); pointer-events: none; }
+.scene-nav::after { background: var(--accent); transform-origin: left; transform: scaleX(var(--p)); }
+.scene-nav button { padding: 12px 6px 10px 0; min-height: 44px; border: 0; background: none; color: rgba(255,255,255,0.62); font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+.scene-nav button:hover, .scene-nav button[aria-current] { color: var(--text); }
+.scene-play { min-width: 116px; min-height: 44px; margin-right: 150px; padding: 0 18px; border: 1px solid var(--line); border-radius: 999px; background: rgba(5,7,10,0.7); color: var(--text); font: inherit; font-size: 14px; cursor: pointer; }
+.scene-nav button:focus-visible, .scene-play:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.scene-src { max-width: 680px; color: var(--soft); line-height: 1.6; }
+
+@media (max-width: 900px) {
+  .scene-full { height: auto; max-height: none; min-height: 0; padding: 28px 20px 20px; }
+  .scene-full canvas { position: static; height: min(46svh, 420px); }
+  .scene-copy { position: static; transform: none; width: auto; display: contents; }
+  .scene-full { display: flex; flex-direction: column; }
+  .scene-copy h1 { order: -2; margin-bottom: 14px; }
+  .scene-copy .scene-num { order: -1; font-size: 64px; min-height: 64px; }
+  .scene-copy .scene-num.is-word { font-size: 44px; }
+  .scene-copy .scene-unit { order: -1; margin: 0; }
+  .scene-name { margin-top: 12px; }
+  .scene-note { padding-right: 64px; min-height: 76px; margin-bottom: 14px; }
+  .scene-bar { position: static; margin-top: 18px; }
+  .scene-nav { height: 2px; }
+  .scene-nav button { display: none; }
+  .scene-play { margin-right: 0; }
+}
+
+.scene-mini { border: 1px solid var(--line); border-radius: var(--radius); height: clamp(380px, 44vw, 560px); }
+.scene-mini .scene-label { position: absolute; left: 24px; top: 20px; pointer-events: none; }
+.scene-mini .scene-num { font-size: clamp(44px, 5vw, 68px); }
+.scene-mini .scene-num.is-word { font-size: clamp(30px, 3vw, 40px); }
+.scene-mini .scene-unit { margin: 2px 0 0; font-size: 15px; }
+.scene-mini .scene-more { position: absolute; left: 24px; right: 24px; bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px; font-size: 15px; color: var(--soft); text-decoration: none; }
+.scene-mini .scene-more b { color: var(--accent); }
+.scene-mini .scene-more:hover b { text-decoration: underline; }

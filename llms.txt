@@ -103,6 +103,7 @@
 - Услуги: https://bim-pulse.ru/services.html
 - Кейсы: https://bim-pulse.ru/cases.html
 - Словарь BIM-терминов: https://bim-pulse.ru/slovar.html
+- Анимированный разбор коллизий: https://bim-pulse.ru/kollizii-demo.html
 - О проекте: https://bim-pulse.ru/about.html
 - Частые вопросы: https://bim-pulse.ru/faq.html
 - Тест «BIM на 100%»: https://bim-pulse.ru/test.html

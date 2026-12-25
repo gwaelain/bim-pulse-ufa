@@ -478,6 +478,7 @@ def write_llms(arts: list[dict], services: list[dict]) -> None:
             f"- Услуги: {DOMAIN}/services.html",
             f"- Кейсы: {DOMAIN}/cases.html",
             f"- Словарь BIM-терминов: {DOMAIN}/slovar.html",
+            f"- Анимированный разбор коллизий: {DOMAIN}/kollizii-demo.html",
             f"- О проекте: {DOMAIN}/about.html",
             f"- Частые вопросы: {DOMAIN}/faq.html",
             f"- Тест «BIM на 100%»: {DOMAIN}/test.html",
